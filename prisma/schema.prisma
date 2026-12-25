@@ -1,0 +1,173 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Review {
+  NEW
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TxState {
+  POSTED
+  HELD
+  REVERSED
+}
+
+model User {
+  id            String         @id @default(cuid())
+  phoneKey      String         @unique
+  phoneCipher   String
+  name          String
+  handle        String         @unique
+  invite        String         @unique
+  invitedBy     String?
+  role          Role           @default(USER)
+  suspended     Boolean        @default(false)
+  version       Int            @default(1)
+  pinHash       String?
+  kyc           Review         @default(NEW)
+  budget        Int            @default(1500000)
+  createdAt     DateTime       @default(now())
+  wallet        Wallet?
+  cards         Card[]
+  documents     KYCDocument[]
+  beneficiaries Beneficiary[]
+  rewards       Reward[]
+  orders        GatewayOrder[]
+  banks         Bank[]
+  actions       Audit[]
+}
+
+model Bank {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  name   String
+  last4  String
+}
+
+model Wallet {
+  id       String        @id @default(cuid())
+  userId   String?       @unique
+  user     User?         @relation(fields: [userId], references: [id])
+  balance  BigInt        @default(0)
+  entries  Posting[]
+  sent     Transaction[] @relation("source")
+  received Transaction[] @relation("destination")
+}
+
+model Transaction {
+  id          String    @id @default(cuid())
+  requestKey  String    @unique
+  fingerprint String
+  fromId      String
+  toId        String
+  source      Wallet    @relation("source", fields: [fromId], references: [id])
+  destination Wallet    @relation("destination", fields: [toId], references: [id])
+  amount      Int
+  kind        String
+  label       String
+  category    String
+  status      TxState   @default(POSTED)
+  risk        String?
+  createdAt   DateTime  @default(now())
+  entries     Posting[]
+
+  @@index([fromId, createdAt])
+  @@index([toId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Posting {
+  id            String      @id @default(cuid())
+  transactionId String
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  walletId      String
+  wallet        Wallet      @relation(fields: [walletId], references: [id])
+  delta         Int
+
+  @@unique([transactionId, walletId])
+  @@index([walletId])
+}
+
+model Card {
+  id            String  @id @default(cuid())
+  userId        String
+  user          User    @relation(fields: [userId], references: [id])
+  last4         String
+  physical      Boolean @default(false)
+  frozen        Boolean @default(false)
+  spendLimit    Int     @default(2500000)
+  online        Boolean @default(true)
+  international Boolean @default(false)
+  contactless   Boolean @default(true)
+  pinHash       String?
+
+  @@unique([userId, physical])
+}
+
+model KYCDocument {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  provider     String
+  encryptedRef String
+  status       Review    @default(PENDING)
+  submittedAt  DateTime  @default(now())
+  reviewedAt   DateTime?
+
+  @@index([status, submittedAt])
+}
+
+model Beneficiary {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  name   String
+  handle String
+
+  @@unique([userId, handle])
+}
+
+model Reward {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  reason    String
+  coins     Int
+  claimedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, reason])
+}
+
+model GatewayOrder {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Int
+  paymentId String?  @unique
+  createdAt DateTime @default(now())
+}
+
+model Audit {
+  id        String   @id @default(cuid())
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id])
+  action    String
+  target    String
+  createdAt DateTime @default(now())
+}
