@@ -73,7 +73,7 @@ export const SendMoneyModal: React.FC = () => {
     setErrorMessage('');
 
     if (pin.length !== 4) {
-      setErrorMessage('Please enter your 4-digit PIN.');
+      setErrorMessage('Please enter your 4-digit demo PIN.');
       return;
     }
 
@@ -105,8 +105,8 @@ export const SendMoneyModal: React.FC = () => {
               <Send className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold tracking-tight">Send Money Instantly</h2>
-              <p className="text-[11px] text-slate-300">0% transfer fees via VUPAY ID or Mobile</p>
+              <h2 className="text-sm font-bold tracking-tight">Simulate a wallet transfer</h2>
+              <p className="text-[11px] text-slate-300">Use a sample VUPAY ID or mobile number</p>
             </div>
           </div>
           <button

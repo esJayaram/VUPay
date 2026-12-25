@@ -1,0 +1,96 @@
+{
+  "brand": "VUPAY",
+  "domain": "vupay.in",
+  "url": "https://vupay.in/",
+  "repository": "https://github.com/esJayaram/VUPay",
+  "title": "VUPAY – Digital Wallet & Payment Sandbox",
+  "description": "Explore a simulated digital wallet, sample transfers, bill payments, and payment validation tools. VUPAY is a fintech demonstration, not a real payment service.",
+  "demoNotice": "Demo environment · No real money moves. Use sample data only; do not enter real card, bank, identity or login details.",
+  "hero": {
+    "title": "Explore digital payments.",
+    "highlight": "Without moving real money.",
+    "description": "Try wallet transfers, mock utility bills, transaction history, and payment validation in one interactive fintech demo."
+  },
+  "features": [
+    {
+      "id": "transfers",
+      "title": "Peer-to-peer transfers",
+      "description": "Try transfers using a sample VUPAY ID, such as name@vupay, or a test mobile number. Review the amount and confirm with a demo PIN."
+    },
+    {
+      "id": "qr",
+      "title": "Merchant QR simulation",
+      "description": "Choose a preset merchant and review a sample amount. The QR flow demonstrates a payment experience without scanning a real code."
+    },
+    {
+      "id": "bills",
+      "title": "Utility bill payments",
+      "description": "Explore sample mobile recharges, electricity, broadband, water and DTH bills. Review a mock bill and generate a demonstration receipt."
+    },
+    {
+      "id": "ledger",
+      "title": "Wallet validation and ledger",
+      "description": "Review sample credits, debits and transaction references. Explore checks for insufficient balances, spending limits and duplicate transaction keys."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Open the demo wallet",
+      "description": "Use the preloaded sample customer profile to explore the dashboard. No real bank account is required."
+    },
+    {
+      "title": "Choose a payment flow",
+      "description": "Try a simulated wallet top-up, pay a preset merchant or explore the sample bill payment screen."
+    },
+    {
+      "title": "Review the result",
+      "description": "Check the demo balance, transaction record and receipt. Explore the developer view for request and response examples."
+    }
+  ],
+  "security": [
+    {
+      "title": "Demo transaction checks",
+      "description": "The wallet engine checks transaction amounts, balances, account restrictions and configured spending limits."
+    },
+    {
+      "title": "Sample PIN and risk checks",
+      "description": "PIN, verification and risk-scoring screens demonstrate payment control concepts. They are not production authentication or fraud protection."
+    },
+    {
+      "title": "No live banking connection",
+      "description": "The app uses sample data in the browser. Do not use it to send money or submit real financial or identity information."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "what-is-vupay",
+      "question": "What is VUPAY?",
+      "answer": "VUPAY is an interactive fintech demonstration built with React, TypeScript and Tailwind CSS. It shows a sample wallet, simulated transactions and developer-facing payment examples."
+    },
+    {
+      "id": "real-money",
+      "question": "Can I send or withdraw real money?",
+      "answer": "No. Wallet balances, transfers, withdrawals, merchant payments and utility bills are simulated. No funds are collected or settled through banking networks."
+    },
+    {
+      "id": "account-limits",
+      "question": "What do the KYC tiers and limits mean?",
+      "answer": "They are sample account settings in the demonstration: the wallet engine uses ₹10,000 and ₹2,00,000 as configured tier limits. These are not statements of regulatory limits or real identity verification."
+    },
+    {
+      "id": "fees",
+      "question": "Are there real transaction fees?",
+      "answer": "The demo shows zero-fee wallet transfers using sample balances. It does not offer or price a real payment service."
+    },
+    {
+      "id": "developer",
+      "question": "Can I use the developer sandbox?",
+      "answer": "Yes. Explore editable JSON request and response examples and the wallet validation code. The browser sandbox generates simulated responses, not live API requests."
+    },
+    {
+      "id": "privacy",
+      "question": "What information should I enter?",
+      "answer": "Use only the sample profiles and fictional payment information. Do not enter real passwords, OTPs, PINs, bank or card details, or identity numbers."
+    }
+  ]
+}

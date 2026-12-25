@@ -119,7 +119,7 @@ export const UserDashboard: React.FC = () => {
     },
     {
       id: 'notif_3',
-      title: 'KYC Verified (Tier 2)',
+      title: 'Sample KYC tier 2',
       desc: 'Your monthly wallet limit has been raised to ₹2,00,000.',
       time: '3 days ago',
       read: true,
@@ -137,7 +137,7 @@ export const UserDashboard: React.FC = () => {
             </h1>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              Tier {currentUser.kycTier} Verified
+              Tier {currentUser.kycTier} demo
             </span>
           </div>
           <p className="text-xs text-slate-500 font-mono mt-1">
@@ -154,12 +154,12 @@ export const UserDashboard: React.FC = () => {
               <span className={`relative inline-flex rounded-full h-2 w-2 ${realtimeConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
             </span>
             <span className="text-[11px] font-semibold text-slate-700 hidden sm:inline">
-              Live Feed
+              Simulated activity
             </span>
             <button
               onClick={() => simulateIncomingPayment('Pooja Rao', 2500)}
               className="text-[10px] font-bold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-2 py-0.5 rounded transition-colors cursor-pointer"
-              title="Simulate incoming WebSocket payment push"
+              title="Simulate incoming payment"
             >
               + Push Test
             </button>

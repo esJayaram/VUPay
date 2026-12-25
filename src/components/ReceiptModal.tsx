@@ -49,7 +49,7 @@ export const ReceiptModal: React.FC = () => {
                 <span className="text-base font-extrabold tracking-tight text-slate-900">
                   VU<span className="text-cyan-500">PAY</span>
                 </span>
-                <p className="text-[10px] text-slate-400 font-mono">vupay.in · Digital Wallet</p>
+                <p className="text-[10px] text-slate-400 font-mono">vupay.in · Demonstration receipt</p>
               </div>
             </div>
 
@@ -145,7 +145,7 @@ export const ReceiptModal: React.FC = () => {
           <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
             <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
               <ShieldCheck className="w-4 h-4" />
-              <span>Double-Entry Verified</span>
+              <span>Sample transaction record</span>
             </div>
             <span className="font-mono text-[10px] text-slate-400">IDEM: {tx.idempotencyKey.slice(0, 16)}</span>
           </div>

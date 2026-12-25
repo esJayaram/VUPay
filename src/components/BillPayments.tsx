@@ -94,7 +94,7 @@ export const BillPayments: React.FC = () => {
           Bill Payments & Utility Clearances
         </h1>
         <p className="text-xs text-slate-500 mt-1">
-          Instant settlement for utilities across India with zero convenience fees and automated BBPS-grade receipts
+          Explore sample utility bills and recharges with simulated payments and demo receipts.
         </p>
       </div>
 
@@ -358,7 +358,7 @@ export const BillPayments: React.FC = () => {
             <div className="space-y-6">
               <div>
                 <h2 className="text-base font-bold text-slate-900 font-sans">DTH TV Subscription</h2>
-                <p className="text-xs text-slate-500">Instant direct satellite TV recharge</p>
+                <p className="text-xs text-slate-500">Sample satellite TV recharge</p>
               </div>
 
               <div className="space-y-4">
@@ -500,7 +500,7 @@ export const BillPayments: React.FC = () => {
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
             <h3 className="text-sm font-bold text-slate-900 font-sans">Payment Security Guarantee</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Every utility bill payment is assigned a unique NPCI/BBPS reference hash. In case of any billing dispute, our automated clearing engine guarantees a 100% refund to your wallet within 2 business hours.
+              Bill payments generate demonstration transaction references. No real bill is settled and no refunds or banking guarantees are provided.
             </p>
           </div>
         </div>

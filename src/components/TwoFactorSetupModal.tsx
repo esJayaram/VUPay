@@ -82,7 +82,7 @@ export const TwoFactorSetupModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm font-bold tracking-tight">Two-Factor Authentication (2FA)</h2>
-              <p className="text-[11px] text-slate-300">Reinforce your wallet security</p>
+              <p className="text-[11px] text-slate-300">Simulate a verification setup</p>
             </div>
           </div>
           <button
@@ -159,7 +159,7 @@ export const TwoFactorSetupModal: React.FC = () => {
               {selectedMethod === 'authenticator' ? (
                 <div className="space-y-4 text-center">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Scan QR in Authenticator App</h3>
+                    <h3 className="text-sm font-bold text-slate-900">Example authenticator QR</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Open Google Authenticator, tap '+', and scan this code:
                     </p>
@@ -212,7 +212,7 @@ export const TwoFactorSetupModal: React.FC = () => {
               ) : (
                 <div className="space-y-3">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Verify Registered Mobile</h3>
+                    <h3 className="text-sm font-bold text-slate-900">Simulate mobile verification</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
                       We sent a 6-digit test code to <span className="font-mono font-bold text-slate-800">+91 {currentUser.mobile}</span>.
                     </p>
@@ -265,7 +265,7 @@ export const TwoFactorSetupModal: React.FC = () => {
                 </div>
                 <h3 className="text-base font-bold text-slate-900 font-sans">Save Your Recovery Backup Codes</h3>
                 <p className="text-xs text-slate-500">
-                  If you ever lose access to your phone or authenticator app, each code can be used once to access your wallet.
+                  These are sample recovery codes. They are not real security credentials.
                 </p>
               </div>
 

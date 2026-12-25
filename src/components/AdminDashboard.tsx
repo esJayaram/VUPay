@@ -196,7 +196,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900 font-sans">Live System Transactions</h2>
+              <h2 className="text-base font-bold text-slate-900 font-sans">Sample system transactions</h2>
               <p className="text-xs text-slate-500">Every double-entry debit and credit across the VUPAY network</p>
             </div>
             <div className="relative w-full sm:w-72">
@@ -358,7 +358,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
           <div>
             <h2 className="text-base font-bold text-slate-900 font-sans">Pending Digital KYC Submissions</h2>
-            <p className="text-xs text-slate-500">Aadhaar and PAN documentation awaiting compliance clearance</p>
+            <p className="text-xs text-slate-500">Sample identity-verification records awaiting simulated review</p>
           </div>
 
           <div className="space-y-3">
@@ -380,7 +380,7 @@ export const AdminDashboard: React.FC = () => {
                       VUPAY ID: {u.vupayId} · Mobile: +91 {u.mobile}
                     </p>
                     <p className="text-xs text-slate-600">
-                      Submitted: PAN Card (Verified with NSDL) · Aadhaar Offline XML
+                      Sample record: PAN card and Aadhaar verification examples
                     </p>
                   </div>
 

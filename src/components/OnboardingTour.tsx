@@ -24,42 +24,42 @@ interface StepInfo {
 const TOUR_STEPS: StepInfo[] = [
   {
     targetSelector: '[data-tour="balance"]',
-    title: '1. Available Balance & KYC Limits',
+    title: 'Available balance and demo limits',
     description:
-      'Track your liquid wallet balance in real-time. Use the eye button to toggle privacy in public spaces, and track your monthly spending limit.',
-    actionHint: 'Your funds are backed 100% in reserve escrow.',
+      'View the sample wallet balance and configured spending limit. Use the eye button to hide or show the balance.',
+    actionHint: 'The displayed balance is simulated.',
     icon: Wallet,
   },
   {
     targetSelector: '[data-tour="add-action"]',
-    title: '2. Load Funds with Zero Fees',
+    title: 'Simulate a wallet top-up',
     description:
-      'Add money instantly to your wallet using Google Pay, PhonePe, all Indian debit cards, or Net Banking with zero transaction charges.',
-    actionHint: 'Top-ups settle in under 0.4 seconds.',
+      'Choose a sample funding method and amount to try the top-up flow.',
+    actionHint: 'No real payment is collected.',
     icon: PlusCircle,
   },
   {
     targetSelector: '[data-tour="send-action"]',
-    title: '3. Instant Peer-to-Peer Transfers',
+    title: 'Try a peer-to-peer transfer',
     description:
-      'Transfer money to any 10-digit mobile number or VUPAY UPI handle (e.g. pooja@vupay). Every transfer is secured by your 4-digit PIN.',
-    actionHint: 'Click saved contacts for 1-click repeat payments.',
+      'Try a transfer using a sample mobile number or VUPAY ID (e.g. pooja@vupay) and the demo PIN.',
+    actionHint: 'Choose a sample contact to populate the recipient.',
     icon: Send,
   },
   {
     targetSelector: '[data-tour="qr-action"]',
-    title: '4. Universal QR Code Scanner',
+    title: 'Merchant QR simulation',
     description:
-      'Scan any UPI QR code or BharatQR at cafes, supermarkets, and transit stations with auto-amount detection and instant digital receipts.',
-    actionHint: 'Works across all Indian retail merchants.',
+      'Choose a preset merchant, review a sample amount and simulate a merchant payment.',
+    actionHint: 'No camera scan or live merchant connection is required.',
     icon: QrCode,
   },
   {
     targetSelector: '[data-tour="recent-ledger"]',
-    title: '5. Double-Entry Audit Ledger & Receipts',
+    title: 'Transaction history and receipts',
     description:
-      'Inspect your complete immutable ledger with audit reference IDs. Filter debits and credits, download official PDF receipts, or export CSV statements.',
-    actionHint: 'Mathematical zero-sum ledger verification.',
+      'Inspect sample transaction records and reference IDs. Filter debits and credits, print demo receipts or export a CSV statement.',
+    actionHint: 'Receipts and statements are for demonstration only.',
     icon: FileSpreadsheet,
   },
 ];
@@ -176,7 +176,7 @@ export const OnboardingTour: React.FC = () => {
             onClick={skipTour}
             className="text-xs font-semibold text-slate-400 hover:text-slate-600 cursor-pointer"
           >
-            Skip Tour
+            Skip tour
           </button>
 
           <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export const OnboardingTour: React.FC = () => {
                 className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Finish & Start</span>
+                <span>Finish tour</span>
               </button>
             )}
           </div>

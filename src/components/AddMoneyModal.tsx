@@ -45,8 +45,8 @@ export const AddMoneyModal: React.FC = () => {
   const paymentOptions = [
     {
       rail: 'UPI' as PaymentRail,
-      name: 'Instant UPI (Google Pay / PhonePe)',
-      desc: 'Instant 0.4s auto-credit · Zero fee',
+      name: 'UPI example (Google Pay / PhonePe)',
+      desc: 'Simulated credit · Zero example fee',
       icon: Smartphone,
     },
     {
@@ -74,8 +74,8 @@ export const AddMoneyModal: React.FC = () => {
               <PlusCircle className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold tracking-tight">Add Money to Wallet</h2>
-              <p className="text-[11px] text-slate-300">0% convenience fee on all top-ups</p>
+              <h2 className="text-sm font-bold tracking-tight">Simulate a wallet top-up</h2>
+              <p className="text-[11px] text-slate-300">Sample balance · No real funds</p>
             </div>
           </div>
           <button
@@ -127,7 +127,7 @@ export const AddMoneyModal: React.FC = () => {
 
           {/* Payment Method Selector */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-2">Select Funding Rail</label>
+            <label className="block text-xs font-semibold text-slate-700 mb-2">Select a sample funding method</label>
             <div className="space-y-2">
               {paymentOptions.map((opt) => {
                 const Icon = opt.icon;
@@ -166,7 +166,7 @@ export const AddMoneyModal: React.FC = () => {
               disabled={isProcessing || !amount || parseFloat(amount) <= 0}
               className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>{isProcessing ? 'Processing Top-up...' : `Add ${formatINR(parseFloat(amount) || 0)} Instantly`}</span>
+              <span>{isProcessing ? 'Processing Top-up...' : `Add ${formatINR(parseFloat(amount) || 0)} to demo balance`}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
