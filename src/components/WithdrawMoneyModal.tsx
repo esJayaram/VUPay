@@ -59,8 +59,8 @@ export const WithdrawMoneyModal: React.FC = () => {
               <CreditCard className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold tracking-tight">Withdraw to Bank</h2>
-              <p className="text-[11px] text-slate-300">Instant IMPS bank payout · 0% fee</p>
+              <h2 className="text-sm font-bold tracking-tight">Simulate a withdrawal</h2>
+              <p className="text-[11px] text-slate-300">Sample bank payout · No real funds</p>
             </div>
           </div>
           <button
@@ -119,7 +119,7 @@ export const WithdrawMoneyModal: React.FC = () => {
 
           {/* Destination Bank Account */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-2">Select Destination Bank</label>
+            <label className="block text-xs font-semibold text-slate-700 mb-2">Select a sample bank</label>
             <div className="space-y-2">
               {bankAccounts.map((b) => {
                 const isSelected = selectedBankId === b.id;
@@ -166,7 +166,7 @@ export const WithdrawMoneyModal: React.FC = () => {
               disabled={isProcessing || !amount || parseFloat(amount) <= 0}
               className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>{isProcessing ? 'Processing IMPS Transfer...' : `Confirm Withdrawal of ${formatINR(parseFloat(amount) || 0)}`}</span>
+              <span>{isProcessing ? 'Simulating withdrawal...' : `Confirm Withdrawal of ${formatINR(parseFloat(amount) || 0)}`}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

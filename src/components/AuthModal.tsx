@@ -56,7 +56,7 @@ export const AuthModal: React.FC = () => {
     }
     setOtpSent(true);
     setTimer(30);
-    showToast('6-digit OTP sent to your registered mobile (Demo OTP: 482910)', 'info');
+    showToast('Demo verification code: 482910. No SMS was sent.', 'info');
   };
 
   const handleVerifyOtpAndLogin = (e: React.FormEvent) => {
@@ -135,9 +135,9 @@ export const AuthModal: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm font-bold tracking-tight">
-                {authMode === 'login' ? 'Sign In to VUPAY' : 'Create Free VUPAY Account'}
+                {authMode === 'login' ? 'Demo sign-in' : 'Demo registration'}
               </h2>
-              <p className="text-[11px] text-slate-300">Your Money. Your Way.</p>
+              <p className="text-[11px] text-slate-300">Use sample credentials only.</p>
             </div>
           </div>
           <button
@@ -310,7 +310,7 @@ export const AuthModal: React.FC = () => {
                     <label className="text-xs font-semibold text-slate-700">Account Password</label>
                     <button
                       type="button"
-                      onClick={() => showToast('Password reset link sent to registered email.', 'info')}
+                      onClick={() => showToast('Password reset is simulated. No email was sent.', 'info')}
                       className="text-[11px] text-blue-600 hover:text-blue-700 cursor-pointer"
                     >
                       Forgot?
@@ -351,7 +351,7 @@ export const AuthModal: React.FC = () => {
                 type="submit"
                 className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <span>{authType === 'otp' ? 'Send 6-Digit OTP' : 'Sign In with Password'}</span>
+                <span>{authType === 'otp' ? 'Show demo OTP' : 'Sign In with Password'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
@@ -414,7 +414,7 @@ export const AuthModal: React.FC = () => {
           )}
 
           <div className="pt-2 text-center border-t border-slate-100 text-[11px] text-slate-500">
-            By signing in, you agree to VUPAY's Terms of Service and Privacy Policy.
+            This is a demo. Do not enter a real password, mobile number, email address or verification code.
           </div>
         </div>
 

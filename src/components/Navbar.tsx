@@ -29,11 +29,21 @@ export const Navbar: React.FC = () => {
   const handleNavClick = (view: AppView) => {
     setCurrentView(view);
     setMobileMenuOpen(false);
+    if (view === currentView) window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleSectionClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setMobileMenuOpen(false);
+    if (currentView !== 'landing') {
+      event.preventDefault();
+      setCurrentView('landing');
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
+    }
   };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#101B35]/95 backdrop-blur-md border-b border-slate-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 xl:gap-6">
         {/* Zone 1: Brand Wordmark (Single text element) */}
         <button
           onClick={() => handleNavClick('landing')}
@@ -49,7 +59,7 @@ export const Navbar: React.FC = () => {
         </button>
 
         {/* Zone 2: 4-5 Concise single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300">
           <button
             onClick={() => handleNavClick('landing')}
             className={`whitespace-nowrap shrink-0 transition-colors hover:text-white py-1 cursor-pointer ${
@@ -59,7 +69,7 @@ export const Navbar: React.FC = () => {
             Overview
           </button>
           
-          {currentUser ? (
+          {currentUser && currentView !== 'landing' ? (
             <>
               <button
                 onClick={() => handleNavClick('dashboard')}
@@ -90,45 +100,21 @@ export const Navbar: React.FC = () => {
             <>
               <a
                 href="#features"
-                onClick={(e) => {
-                  if (currentView !== 'landing') {
-                    e.preventDefault();
-                    setCurrentView('landing');
-                    setTimeout(() => {
-                      document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }
-                }}
+                onClick={(e) => handleSectionClick(e, 'features')}
                 className="whitespace-nowrap shrink-0 transition-colors hover:text-white py-1"
               >
                 Features
               </a>
               <a
                 href="#how-it-works"
-                onClick={(e) => {
-                  if (currentView !== 'landing') {
-                    e.preventDefault();
-                    setCurrentView('landing');
-                    setTimeout(() => {
-                      document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }
-                }}
+                onClick={(e) => handleSectionClick(e, 'how-it-works')}
                 className="whitespace-nowrap shrink-0 transition-colors hover:text-white py-1"
               >
                 How It Works
               </a>
               <a
                 href="#security"
-                onClick={(e) => {
-                  if (currentView !== 'landing') {
-                    e.preventDefault();
-                    setCurrentView('landing');
-                    setTimeout(() => {
-                      document.getElementById('security')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }
-                }}
+                onClick={(e) => handleSectionClick(e, 'security')}
                 className="whitespace-nowrap shrink-0 transition-colors hover:text-white py-1"
               >
                 Security
@@ -143,7 +129,7 @@ export const Navbar: React.FC = () => {
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
-            Developer API
+            Developer Sandbox
           </button>
 
           <button
@@ -159,7 +145,7 @@ export const Navbar: React.FC = () => {
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
-            Admin Panel
+            Admin Demo
           </button>
         </nav>
 
@@ -186,7 +172,7 @@ export const Navbar: React.FC = () => {
                     <p className="font-semibold text-white">{currentUser.name}</p>
                     <p className="text-slate-400 font-mono">{currentUser.vupayId}</p>
                     <p className="text-emerald-400 text-[11px] mt-0.5 flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3" /> Tier {currentUser.kycTier} Verified
+                      <ShieldCheck className="w-3 h-3" /> Sample KYC tier {currentUser.kycTier}
                     </p>
                   </div>
                   <button
@@ -239,15 +225,17 @@ export const Navbar: React.FC = () => {
               onClick={() => setActiveModal('auth')}
               className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-blue-500/20 cursor-pointer"
             >
-              Sign In to Wallet
+              Demo sign-in
             </button>
           )}
 
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-slate-400 hover:text-white"
+            className="xl:hidden p-2 text-slate-400 hover:text-white"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -256,14 +244,21 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-4 pt-2 pb-4 space-y-1 bg-slate-900 border-b border-slate-800 text-sm">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="xl:hidden px-4 pt-2 pb-4 space-y-1 bg-slate-900 border-b border-slate-800 text-sm">
           <button
             onClick={() => handleNavClick('landing')}
             className="block w-full text-left px-3 py-2 text-slate-300 hover:text-white rounded-md"
           >
             Overview
           </button>
-          {currentUser && (
+          {(currentView === 'landing' || !currentUser) && (
+            <>
+              {[
+                ['features', 'Features'], ['how-it-works', 'How it works'], ['security', 'Security'], ['faq', 'FAQ'],
+              ].map(([id, label]) => <a key={id} href={'#' + id} onClick={event => handleSectionClick(event, id)} className="block px-3 py-2 text-slate-300 hover:text-white rounded-md">{label}</a>)}
+            </>
+          )}
+          {currentUser && currentView !== 'landing' && (
             <>
               <button
                 onClick={() => handleNavClick('dashboard')}
@@ -289,7 +284,7 @@ export const Navbar: React.FC = () => {
             onClick={() => handleNavClick('developer')}
             className="block w-full text-left px-3 py-2 text-slate-300 hover:text-white rounded-md"
           >
-            Developer API & Open Source
+            Developer Sandbox
           </button>
           <button
             onClick={() => {
@@ -304,7 +299,7 @@ export const Navbar: React.FC = () => {
           >
             Admin Panel
           </button>
-        </div>
+        </nav>
       )}
     </header>
   );

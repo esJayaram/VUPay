@@ -1,6 +1,8 @@
 {
-  "name": "VUPAY – Smart Digital Wallet",
-  "description": "VUPAY (vupay.in) is a modern, premium digital wallet and open-source fintech payment platform for instant peer-to-peer transfers, bill payments, and smart wallet management.",
+  "name": "VUPAY – Digital Wallet & Payment Sandbox",
+  "description": "Explore a simulated digital wallet, sample transfers, bill payments, and payment validation tools. VUPAY is a fintech demonstration, not a real payment service.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { site } from './content/site';
 import { WalletProvider, useWallet } from './context/WalletContext';
 import { Navbar } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
@@ -29,14 +30,26 @@ import { CheckCircle2, AlertCircle, Info } from 'lucide-react';
 
 const AppContent: React.FC = () => {
   const { currentView, toast } = useWallet();
+  const previousView = useRef(currentView);
+
+  useEffect(() => {
+    if (previousView.current !== currentView) {
+      previousView.current = currentView;
+      document.getElementById('main-content')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [currentView]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 font-sans selection:bg-blue-600 selection:text-white">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       {/* Top Navbar */}
       <Navbar />
 
+      <aside className="bg-amber-50 px-4 py-2 text-center text-xs leading-relaxed text-amber-950 border-b border-amber-200" aria-label="Demo environment">{site.demoNotice}</aside>
+
       {/* Main View Port */}
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
         {currentView === 'landing' && <LandingPage />}
         {currentView === 'dashboard' && <UserDashboard />}
         {currentView === 'wallet' && <WalletManagement />}
@@ -59,7 +72,7 @@ const AppContent: React.FC = () => {
 
       {/* Global Toast Notification */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div role={toast.type === 'error' ? 'alert' : 'status'} className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-6 z-50 animate-in fade-in slide-in-from-bottom-5 duration-300">
           <div
             className={`px-4 py-3 rounded-xl shadow-xl border flex items-center gap-2.5 text-xs font-medium ${
               toast.type === 'success'

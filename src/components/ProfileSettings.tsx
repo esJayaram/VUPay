@@ -139,7 +139,7 @@ export const ProfileSettings: React.FC = () => {
               <h2 className="text-lg font-bold text-slate-900">{currentUser.name}</h2>
               <p className="text-xs text-slate-500 font-mono">{currentUser.vupayId}</p>
               <span className="inline-block mt-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                Tier {currentUser.kycTier} Verified Account
+                Tier {currentUser.kycTier} demo account
               </span>
             </div>
           </div>
@@ -176,7 +176,7 @@ export const ProfileSettings: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">VUPAY Virtual UPI Handle</label>
+              <label className="block font-semibold text-slate-700 mb-1">Sample VUPAY ID</label>
               <input
                 type="text"
                 disabled
@@ -197,10 +197,10 @@ export const ProfileSettings: React.FC = () => {
             <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
               <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                <span>Tier 2 Full Video KYC Verified</span>
+                <span>Sample tier 2 verification status</span>
               </div>
               <p className="text-xs text-emerald-700">
-                You enjoy the maximum monthly spending limit of ₹2,00,000.00 with unrestricted peer-to-peer transfers and instant bank cashout.
+                This sample profile has a configured monthly spending limit of ₹2,00,000.00. No real identity verification or bank cashout is performed.
               </p>
             </div>
 
@@ -235,7 +235,7 @@ export const ProfileSettings: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 mb-1">Last 4 Digits of Aadhaar</label>
+                <label className="block font-semibold text-slate-700 mb-1">Sample Aadhaar last 4 digits</label>
                 <input
                   type="text"
                   maxLength={4}
@@ -249,7 +249,7 @@ export const ProfileSettings: React.FC = () => {
                 type="submit"
                 className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer"
               >
-                Simulate Instant Document Verification
+                Simulate document verification
               </button>
             </form>
           </div>
@@ -262,7 +262,7 @@ export const ProfileSettings: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-900 font-sans">Linked Bank Accounts</h2>
-              <p className="text-xs text-slate-500">Accounts verified for instant withdrawals and loading</p>
+              <p className="text-xs text-slate-500">Sample bank accounts for simulated withdrawals and top-ups</p>
             </div>
             <button
               onClick={() => setShowAddBank(!showAddBank)}
@@ -439,7 +439,7 @@ export const ProfileSettings: React.FC = () => {
                     </p>
                     <p className="text-[11px] text-slate-500">
                       {currentUser.twoFactorEnabled
-                        ? `Secured via ${currentUser.twoFactorConfig?.method === 'sms' ? 'SMS Codes' : 'Authenticator App (TOTP)'}`
+                        ? `Demo method: ${currentUser.twoFactorConfig?.method === 'sms' ? 'SMS Codes' : 'Authenticator App (TOTP)'}`
                         : 'Accounts without 2FA are vulnerable to credential stuffing'}
                     </p>
                   </div>

@@ -77,7 +77,7 @@ export const WalletManagement: React.FC = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('Downloaded official ledger statement in CSV format.', 'success');
+    showToast('Downloaded demo ledger statement in CSV format.', 'success');
   };
 
   return (
@@ -168,7 +168,7 @@ export const WalletManagement: React.FC = () => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
           <div className="space-y-1">
             <span className="text-xs text-slate-500 font-medium uppercase tracking-wider">Fast Money Moves</span>
-            <p className="text-xs text-slate-600">Zero-fee peer transfers and instant bank cashout</p>
+            <p className="text-xs text-slate-600">Simulated transfers and sample bank withdrawals</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-3">
